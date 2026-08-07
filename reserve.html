@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reserve a Table — Santorini by Georgios, Miami Beach</title>
+<meta name="description" content="Book a table at Santorini by Georgios, 1690 Collins Avenue, Miami Beach. Open daily 7am to 11pm, indoor, poolside and rooftop seating." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="Santorini by Georgios — home">
+    <span class="mark__name">Santorini</span>
+    <span class="mark__sub">by Georgios</span>
+  </a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="bar__link" href="/menu.html">Menu</a>
+    <a class="bar__link" href="/drinks.html">Drinks</a>
+    <a class="bar__link" href="/experiences.html">Experiences</a>
+    <a class="bar__link" href="/gallery.html">Gallery</a>
+    <a class="bar__link" href="/events.html">Private Events</a>
+  </nav>
+  <div class="bar__end">
+    <a class="btn btn--line btn--sm" href="/reserve.html" aria-current="page"><span>Reserve</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="fold">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="fold" id="fold" aria-hidden="true">
+  <nav class="wrap" aria-label="All pages">
+    <ul class="fold__list">
+      <li><a href="/"><span class="index">01</span> Home</a></li>
+      <li><a href="/menu.html"><span class="index">02</span> Menu</a></li>
+      <li><a href="/drinks.html"><span class="index">03</span> Drinks</a></li>
+      <li><a href="/experiences.html"><span class="index">04</span> Experiences</a></li>
+      <li><a href="/gallery.html"><span class="index">05</span> Gallery</a></li>
+      <li><a href="/events.html"><span class="index">06</span> Private Events</a></li>
+      <li><a href="/reserve.html"><span class="index">07</span> Reserve</a></li>
+    </ul>
+    <div class="fold__foot">
+      <a href="tel:+13056726624">(305) 672‑6624</a>
+      <span>1690 Collins Ave, Miami Beach</span>
+      <span>Daily 7am — 11pm</span>
+      <a href="https://www.instagram.com/santorinibygeorgios" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+  <section class="phero phero--split">
+    <div>
+      <p class="eyebrow" data-hero>Κράτηση</p>
+      <h1 class="display" data-hero-mask>Book a table</h1>
+    </div>
+    <p class="lede" data-hero>
+      Open every day, seven in the morning until eleven at night. For parties over
+      eight, or anything poolside on a weekend, call us and we will hold the right
+      table rather than the next one free.
+    </p>
+  </section>
+
+  <section class="bay" style="padding-top:0">
+    <div class="wrap resv">
+
+      <!-- ── FORM ── -->
+      <div class="formcard" data-rise>
+        <form class="form" data-demo novalidate>
+          <div class="form__ok">
+            Thank you — your request is in. We will confirm by phone or email
+            shortly. If it is for tonight, call us on (305) 672‑6624 to be sure.
+          </div>
+
+          <div class="form__row">
+            <label class="field"><span>Name</span><input type="text" name="name" placeholder="Full name" required /></label>
+            <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="(305) 000‑0000" required /></label>
+          </div>
+
+          <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@email.com" required /></label>
+
+          <div class="form__row">
+            <label class="field"><span>Date</span><input type="date" name="date" required /></label>
+            <label class="field"><span>Time</span><input type="time" name="time" required /></label>
+            <label class="field">
+              <span>Guests</span>
+              <select name="guests">
+                <option>1</option><option selected>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+                <option>7</option><option>8</option><option>9+ — we will call you</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Where would you like to sit?</span>
+            <select name="seating">
+              <option>No preference</option>
+              <option>Indoor dining room</option>
+              <option>Poolside</option>
+              <option>Rooftop pool deck</option>
+              <option>Outdoor terrace</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Occasion or anything we should know</span>
+            <textarea name="notes" placeholder="Birthday, allergies, a set menu you have your eye on, whether you want the saganaki set on fire."></textarea>
+          </label>
+
+          <div class="btns">
+            <button class="btn btn--solid" type="submit"><span>Request a table</span></button>
+            <a class="btn btn--line" href="tel:+13056726624"><span>Or call us</span></a>
+          </div>
+
+          <p class="form__note">
+            This form is front-end only in the current build. Point it at Resy,
+            OpenTable or SevenRooms before launch — see the README.
+          </p>
+        </form>
+      </div>
+
+      <!-- ── ASIDE ── -->
+      <aside style="display:grid;gap:clamp(1.6rem,3.5vw,2.4rem)" data-rise>
+        <div class="arch" style="aspect-ratio:4/3.4">
+          <img src="/images/entrance.jpg" alt="The entrance to Santorini by Georgios under bougainvillea" width="2000" height="1333" loading="lazy" />
+        </div>
+
+        <div>
+          <p class="eyebrow" style="margin-bottom:1rem">Πού Είμαστε</p>
+          <h2 class="display" style="font-size:var(--d3);margin-bottom:1rem">Find us</h2>
+          <address style="font-style:normal;color:var(--ink-70);line-height:1.8">
+            Inside The Gale South Beach<br />
+            1690 Collins Avenue<br />
+            Miami Beach, FL 33139<br /><br />
+            <a class="tlink" href="tel:+13056726624">(305) 672‑6624 <span class="arw">→</span></a>
+          </address>
+        </div>
+
+        <hr class="rule" />
+
+        <div>
+          <p class="tiny" style="color:var(--brass-d);margin-bottom:.9rem">Hours</p>
+          <div style="display:grid;gap:.55rem;color:var(--ink-70);font-size:.92rem">
+            <div style="display:flex;justify-content:space-between;gap:1rem"><span>Monday — Sunday</span><span>7:00am — 11:00pm</span></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem"><span>Ouzo Hour, Mon–Thu</span><span>4 — 7pm</span></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem"><span>Ouzo Hour, Fri–Sun</span><span>3 — 6pm</span></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem"><span>Business lunch</span><span>7am — noon</span></div>
+          </div>
+        </div>
+
+        <hr class="rule" />
+
+        <div class="btns">
+          <a class="btn btn--brass" href="https://maps.google.com/?q=1690+Collins+Ave,+Miami+Beach,+FL+33139" target="_blank" rel="noopener"><span>Get directions</span></a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ── LARGER PARTIES ── -->
+  <section class="band">
+    <div class="band__bg" data-drift>
+      <img src="/images/events-sunset.jpg" alt="" width="2000" height="1500" loading="lazy" />
+    </div>
+    <div class="wrap bay">
+      <div class="band__frame">
+        <div class="band__grid">
+          <div style="display:grid;gap:clamp(1.1rem,2.4vw,1.7rem)">
+            <p class="eyebrow" data-rise>Μεγάλες Παρέες</p>
+            <h2 class="display" data-mask>Coming with <em>everyone</em>?</h2>
+            <p class="lede" data-rise>
+              Nine people and up is not a reservation, it is an occasion. Set menus
+              start at $85 a head, and we will give you a space rather than a
+              string of tables.
+            </p>
+            <div class="btns" data-rise>
+              <a class="btn btn--onDeep" href="/experiences.html"><span>See the set menus</span></a>
+              <a class="btn btn--onDeep" href="/events.html"><span>Private events</span></a>
+            </div>
+          </div>
+          <ul class="checks" data-stagger>
+            <li>Family-style service from four people up</li>
+            <li>The Classic Greek Experience — $85 per person, minimum two</li>
+            <li>The Santorini Experience — $150 per person, minimum four</li>
+            <li>The Dinner Prix Fixe — four courses, $95 per person</li>
+            <li>A 20% gratuity is added to parties of six or more</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <div class="mark">
+          <span class="mark__name">Santorini</span>
+          <span class="mark__sub">by Georgios</span>
+        </div>
+        <p class="foot__blurb">
+          Family-owned Greek cooking at The Gale, South Beach. Whole fish over
+          charcoal, mezze for the middle of the table.
+        </p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <address>
+          1690 Collins Avenue<br />
+          Miami Beach, FL 33139<br />
+          <a href="tel:+13056726624">(305) 672‑6624</a><br />
+          <a href="mailto:info@santorinibygeorgios.com">info@santorinibygeorgios.com</a>
+        </address>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Monday — Sunday</li>
+          <li>7:00am — 11:00pm</li>
+          <li style="margin-top:.6rem;color:var(--brass-l)">Ouzo Hour</li>
+          <li>Mon–Thu 4–7pm</li>
+          <li>Fri–Sun 3–6pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/menu.html">Menu</a></li>
+          <li><a href="/drinks.html">Drinks</a></li>
+          <li><a href="/experiences.html">Experiences</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li><a href="/events.html">Private Events</a></li>
+          <li><a href="/reserve.html">Reserve</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>© <span data-year>2026</span> Santorini by Georgios. All rights reserved.</span>
+      <div class="foot__social">
+        <a href="https://www.instagram.com/santorinibygeorgios" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://maps.google.com/?q=1690+Collins+Ave,+Miami+Beach,+FL+33139" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
