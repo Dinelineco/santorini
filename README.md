@@ -54,15 +54,28 @@ identity.
 
 | Name | Hex | Token | Role |
 |---|---|---|---|
-| Aegean Blue | `#125A8A` | `--sea` | Headings accents, primary buttons, full-bleed bands, footer, fold-out nav |
-| Deep Caldera | `#163B56` | `--ink` | Body text, menus — 11:1 on the canvas |
+| Aegean Blue | `#125A8A` | `--sea`, `--ink` | Everything blue: body text, headings, bands, footer, fold-out nav, primary buttons, small labels |
 | Santorini White | `#FAF8F2` | `--shell` | Main background |
 | Sunwashed Stone | `#E8E0D1` | `--stone` | Secondary backgrounds |
 | Mediterranean Gold | `#D6A72C` | `--gold` | Small highlights, icons, details |
 | Lemon Blossom | `#F3D86A` | `--lemon` | Accents on the blue grounds |
 
-Client-supplied, used as given. `--paper` (`#FFFFFF`) sits above the canvas for
-cards, and `--sea-2` / `--stone-2` are one-step variants.
+Deep Caldera `#163B56` was removed at the client's request and its work
+absorbed by Aegean Blue. `--paper` (`#FFFFFF`) sits above the canvas for cards;
+`--sea-2` and `--stone-2` are one-step variants; `--sea-d` (`#0E4870`) is
+Aegean Blue darkened — **not a brand colour**, it exists because with a single
+blue there is nothing for a hover or a pressed state to move toward.
+
+**What removing Deep Caldera cost, and how it was absorbed.** Aegean Blue on
+Santorini White is 6.9:1 where Deep Caldera was 11:1 — still comfortably AA,
+but with less headroom beneath it. So every secondary step needed more alpha
+to stay legible (`--ink-45` went from 0.72 to 0.84), which compresses the
+tonal ramp; hierarchy now leans on size, weight and tracking rather than
+lightness. The photo scrims are Aegean Blue too, and being lighter they needed
+roughly +0.12 alpha across the board to hold white text over whitewash.
+
+If long-form copy ever reads too saturated, `--ink: #0E4870` is a one-line
+swap that takes body text to 9.1:1 while keeping the same hue.
 
 **How the roles divide, and why.** Neither yellow can be text on Santorini
 White — Mediterranean Gold lands at 2.1:1 and Lemon Blossom at 1.3:1, so both
@@ -73,15 +86,15 @@ the point of it: the brief scopes them to *highlights, icons and details*. So
   glyph, tag borders, list markers, the text-link underline, selection.
 - **Lemon Blossom** reads as text solely on the Aegean Blue grounds, where it
   clears AA at 5.2:1 — footer headings, band eyebrows, headline highlights.
-- **Aegean Blue** takes every small label on light at 6.9:1: eyebrows, prices,
-  section marks, index numerals.
 
-Two places the brief was overridden on accessibility grounds, both worth
-knowing about: the focus ring is Aegean Blue rather than gold (gold is 2.1:1,
-under the 3:1 minimum for non-text indicators), and hairline rules are a Deep
-Caldera alpha rather than solid Sunwashed Stone, which at 1.25:1 against the
-canvas would be invisible. Stone is used for filled secondary grounds as
-intended.
+Two places the brief was overridden on accessibility grounds: the focus ring is
+Aegean Blue rather than gold (gold is 2.1:1, under the 3:1 minimum for non-text
+indicators), and hairline rules are an Aegean Blue alpha rather than solid
+Sunwashed Stone, which at 1.25:1 against the canvas would be invisible.
+
+One inversion worth knowing: the hero's primary button is a white plate with an
+Aegean Blue label, because the hero scrim is Aegean Blue and a blue button
+vanishes into it. It hovers to Lemon Blossom, 5.2:1 with the label.
 
 Every text colour on every page passes WCAG AA — verified, not assumed, by
 `node contrast.mjs`. Re-run it after any palette edit.
