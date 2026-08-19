@@ -52,28 +52,39 @@ blue-domed church. Neither was carried over. What was kept is the *essence* —
 Aegean blue, Cycladic white, Greek warmth — re-expressed as a typographic
 identity.
 
-| Token | Hex | Role |
-|---|---|---|
-| Shell | `#FBFDFE` | Page canvas — cool whitewash |
-| Paper | `#FFFFFF` | Cards |
-| Sky | `#EAF4FB` | Pale blue tinted band |
-| Sea | `#1C6690` | Aegean blue — full-bleed bands, footer, fold-out nav |
-| Sea 2 | `#2A82B3` | Aegean blue, one step up |
-| Ink | `#123A52` | Headings and body — deep sea blue |
-| Sun | `#F2B417` | Yellow — fills, rules, the primary button |
-| Sun light | `#FFDF7A` | Yellow on the blue grounds |
-| Sun deep | `#A87700` | Gold — large display text only |
+| Name | Hex | Token | Role |
+|---|---|---|---|
+| Aegean Blue | `#125A8A` | `--sea` | Headings accents, primary buttons, full-bleed bands, footer, fold-out nav |
+| Deep Caldera | `#163B56` | `--ink` | Body text, menus — 11:1 on the canvas |
+| Santorini White | `#FAF8F2` | `--shell` | Main background |
+| Sunwashed Stone | `#E8E0D1` | `--stone` | Secondary backgrounds |
+| Mediterranean Gold | `#D6A72C` | `--gold` | Small highlights, icons, details |
+| Lemon Blossom | `#F3D86A` | `--lemon` | Accents on the blue grounds |
 
-**How the three colours divide the work.** Yellow is the accent, but nothing
-that is both yellow and legible exists on white — so the sun does *fills*
-(the primary button), *rules*, dots and headline highlights, and reads as text
-only on the blue grounds where it has contrast. The sea blue takes all the
-small-label work on light: eyebrows, prices, section marks, index numerals.
-That split is why the palette holds up rather than turning into mush.
+Client-supplied, used as given. `--paper` (`#FFFFFF`) sits above the canvas for
+cards, and `--sea-2` / `--stone-2` are one-step variants.
+
+**How the roles divide, and why.** Neither yellow can be text on Santorini
+White — Mediterranean Gold lands at 2.1:1 and Lemon Blossom at 1.3:1, so both
+fail even the large-text threshold. That is not a limitation of the palette but
+the point of it: the brief scopes them to *highlights, icons and details*. So
+
+- **Mediterranean Gold** is decorative only — eyebrow rules, the accordion
+  glyph, tag borders, list markers, the text-link underline, selection.
+- **Lemon Blossom** reads as text solely on the Aegean Blue grounds, where it
+  clears AA at 5.2:1 — footer headings, band eyebrows, headline highlights.
+- **Aegean Blue** takes every small label on light at 6.9:1: eyebrows, prices,
+  section marks, index numerals.
+
+Two places the brief was overridden on accessibility grounds, both worth
+knowing about: the focus ring is Aegean Blue rather than gold (gold is 2.1:1,
+under the 3:1 minimum for non-text indicators), and hairline rules are a Deep
+Caldera alpha rather than solid Sunwashed Stone, which at 1.25:1 against the
+canvas would be invisible. Stone is used for filled secondary grounds as
+intended.
 
 Every text colour on every page passes WCAG AA — verified, not assumed, by
-`node contrast.mjs`. Change a palette value and re-run it; several of these
-hexes are the specific value that cleared the threshold.
+`node contrast.mjs`. Re-run it after any palette edit.
 
 **Type.** Both free, both from Google Fonts.
 

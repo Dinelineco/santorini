@@ -13,46 +13,44 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── surface ─────────────────────────────────────────────── */
-  --shell:    #FBFDFE;   /* cool whitewash — page canvas        */
-  --paper:    #FFFFFF;   /* cards                               */
-  --sky:      #EAF4FB;   /* pale blue tinted band               */
-  --sky-2:    #D7E9F6;   /* pale blue, one step down            */
-  --sea:      #1C6690;   /* Aegean blue — full-bleed grounds    */
-  --sea-2:    #2A82B3;   /* Aegean blue, one step up            */
+  /* ── Santorini by Georgios brand palette ─────────────────────
+     Client-supplied hexes and roles, used as given.              */
+  --shell:    #FAF8F2;   /* Santorini White  — main background   */
+  --paper:    #FFFFFF;   /* cards                                */
+  --stone:    #E8E0D1;   /* Sunwashed Stone  — secondary grounds */
+  --stone-2:  #DDD2BE;   /* Sunwashed Stone, one step down       */
+  --sea:      #125A8A;   /* Aegean Blue      — bands, primary CTA*/
+  --sea-2:    #16689E;   /* Aegean Blue, one step up             */
+  --ink:      #163B56;   /* Deep Caldera     — body text  11:1   */
 
-  /* ── ink ─────────────────────────────────────────────────── */
-  --ink:      #123A52;   /* deep sea ink — 12:1 on the canvas   */
-  --ink-70:   rgba(18, 58, 82, 0.80);
-  --ink-45:   rgba(18, 58, 82, 0.68);
-  --ink-25:   rgba(18, 58, 82, 0.26);
-  --line:     rgba(18, 58, 82, 0.15);
-  --line-soft:rgba(18, 58, 82, 0.08);
+  --ink-70:   rgba(22, 59, 86, 0.84);
+  --ink-45:   rgba(22, 59, 86, 0.72);
+  --ink-25:   rgba(22, 59, 86, 0.30);
+  --line:     rgba(22, 59, 86, 0.15);
+  --line-soft:rgba(22, 59, 86, 0.08);
 
-  /* ── accent ──────────────────────────────────────────────────
-     Yellow cannot carry small text on white — nothing legible is
-     both yellow and high-contrast. So the sun does fills, rules and
-     highlights, and reads as text only on the blue grounds; the sea
-     blue takes the small-label work on light.                    */
-  --sun:      #F2B417;   /* fills, rules, dots                  */
-  --sun-l:    #FFDF7A;   /* yellow on blue                      */
-  --sun-d:    #A87700;   /* deep gold — large display text only */
+  /* Neither yellow is legible as text on Santorini White — gold is
+     2.1:1, lemon 1.3:1. That matches the brief, which scopes them to
+     highlights, icons and details. So gold is decorative only (rules,
+     glyphs, borders, selection) and lemon reads as text solely on the
+     Aegean Blue grounds, where it clears AA at 5.2:1. Aegean Blue
+     itself takes every small label on light — 6.9:1.               */
+  --gold:     #D6A72C;   /* Mediterranean Gold — highlights, icons */
+  --lemon:    #F3D86A;   /* Lemon Blossom — accents on the blue    */
   --olive:    #6B7359;
 
-  /* on the blue grounds */
+  /* on the Aegean Blue grounds */
   --on-sea:      #FFFFFF;
   --on-sea-hi:   rgba(255, 255, 255, 0.88);
-  --on-sea-lo:   rgba(255, 255, 255, 0.78);
+  --on-sea-lo:   rgba(255, 255, 255, 0.76);
   --line-sea:    rgba(255, 255, 255, 0.24);
 
-  /* ── channels ────────────────────────────────────────────────
-     Bare RGB triples so scrims and shadows derive from the palette
-     instead of hardcoding it in thirty places.                   */
-  --scrim:       18 78 112;    /* blue veil over photography     */
-  --ink-rgb:     18 58 82;
+  /* bare RGB triples for scrims and shadows */
+  --scrim:       22 59 86;      /* Deep Caldera, the photo veil   */
+  --ink-rgb:     22 59 86;
   --on-sea-rgb:  255 255 255;
-  --shell-rgb:   251 253 254;
-  --sun-rgb:     242 180 23;
+  --shell-rgb:   250 248 242;
+  --gold-rgb:    214 167 44;
 
   /* ── type ────────────────────────────────────────────────── */
   --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
@@ -99,10 +97,10 @@ ul, ol { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 
-::selection { background: var(--sun); color: var(--ink); }
+::selection { background: var(--gold); color: var(--ink); }
 
 :focus-visible {
-  outline: 2px solid var(--sun);
+  outline: 2px solid var(--sea);
   outline-offset: 3px;
   border-radius: 1px;
 }
@@ -138,7 +136,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .display em {
   font-style: italic;
   font-weight: 300;
-  color: var(--sun-d);
+  color: var(--sea);
 }
 
 /* eyebrow — Greek above, latin beneath */
@@ -157,7 +155,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   content: "";
   width: clamp(1.6rem, 3vw, 2.8rem);
   height: 1px;
-  background: var(--sun);
+  background: var(--gold);
   flex: none;
 }
 .eyebrow--center { justify-content: center; }
@@ -165,7 +163,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   content: "";
   width: clamp(1.6rem, 3vw, 2.8rem);
   height: 1px;
-  background: var(--sun);
+  background: var(--gold);
   flex: none;
 }
 
@@ -259,11 +257,11 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .btn > * { position: relative; z-index: 1; }
 
 .btn--solid {
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--sea);
+  color: var(--on-sea);
   isolation: isolate;
 }
-.btn--solid::after { background: var(--sea); }
+.btn--solid::after { background: var(--ink); }
 .btn--solid:hover, .btn--solid:focus-visible { color: var(--on-sea); }
 
 .btn--line {
@@ -274,13 +272,13 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .btn--line::after { background: var(--ink); }
 .btn--line:hover, .btn--line:focus-visible { color: var(--shell); border-color: var(--ink); }
 
-.btn--sun {
-  border: 1px solid var(--sun);
+.btn--gold {
+  border: 1px solid var(--gold);
   color: var(--sea);
   isolation: isolate;
 }
-.btn--sun::after { background: var(--sun); }
-.btn--sun:hover, .btn--sun:focus-visible { color: var(--ink); }
+.btn--gold::after { background: var(--gold); }
+.btn--gold:hover, .btn--gold:focus-visible { color: var(--ink); }
 
 .btn--onDeep {
   border: 1px solid var(--line-sea);
@@ -300,7 +298,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
   font-weight: 500; color: var(--ink);
   padding-bottom: 0.35rem;
-  background-image: linear-gradient(var(--sun), var(--sun));
+  background-image: linear-gradient(var(--gold), var(--gold));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 1px;
@@ -335,7 +333,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 
 /* nav sitting over media — the backdrop may be whitewash, not just dark */
 .bar.is-onDark:not(.is-stuck) { color: var(--on-sea); text-shadow: 0 1px 12px rgb(var(--scrim) / 0.65); }
-.bar.is-onDark:not(.is-stuck) .mark__sub { color: var(--sun-l); }
+.bar.is-onDark:not(.is-stuck) .mark__sub { color: var(--lemon); }
 .bar.is-onDark:not(.is-stuck) .bar__link { color: var(--on-sea-hi); }
 .bar.is-onDark:not(.is-stuck) .bar__link:hover { color: var(--on-sea); }
 .bar.is-onDark:not(.is-stuck) .btn--line {
@@ -385,7 +383,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .bar__link:hover { color: var(--ink); }
 .bar__link:hover::after { transform: scaleX(1); transform-origin: left; }
 .bar__link[aria-current="page"] { color: var(--ink); }
-.bar__link[aria-current="page"]::after { transform: scaleX(1); background: var(--sun); }
+.bar__link[aria-current="page"]::after { transform: scaleX(1); background: var(--gold); }
 
 .bar__end { display: flex; align-items: center; gap: 0.9rem; flex: none; }
 
@@ -434,10 +432,10 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   transition: color 0.4s var(--ease);
 }
 .fold.is-open .fold__list a { opacity: 1; transform: none; }
-.fold__list a:hover { color: var(--sun-l); }
+.fold__list a:hover { color: var(--lemon); }
 /* the index numerals are sea blue on light — on the blue fold they
    would vanish into the ground, so they take the sun instead */
-.fold__list .index { font-size: 0.62rem; color: var(--sun-l); opacity: 0.72; }
+.fold__list .index { font-size: 0.62rem; color: var(--lemon); opacity: 0.72; }
 
 .fold__foot {
   margin-top: clamp(2rem, 5vw, 3.5rem);
@@ -446,7 +444,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
   font-size: 0.76rem; color: var(--on-sea-hi);
 }
-.fold__foot a:hover { color: var(--sun-l); }
+.fold__foot a:hover { color: var(--lemon); }
 
 /* ═══ HERO ═════════════════════════════════════════════════ */
 
@@ -537,7 +535,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
      carries the last bit of legibility where whitewash sits behind type */
   text-shadow: 0 1px 26px rgb(var(--scrim) / 0.5), 0 1px 3px rgb(var(--scrim) / 0.28);
 }
-.hero__copy h1 em { color: var(--sun-l); }
+.hero__copy h1 em { color: var(--lemon); }
 .hero .eyebrow, .hero__copy .lede { text-shadow: 0 1px 14px rgb(var(--scrim) / 0.55); }
 .hero__meta, .hero .scrollcue { text-shadow: 0 1px 10px rgb(var(--scrim) / 0.6); }
 
@@ -549,8 +547,8 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   border-color: rgb(var(--on-sea-rgb) / 0.5);
 }
 .hero .btn--onDeep:hover { background: transparent; }
-.hero .eyebrow { color: var(--sun-l); }
-.hero .eyebrow::before, .hero .eyebrow::after { background: var(--sun-l); }
+.hero .eyebrow { color: var(--lemon); }
+.hero .eyebrow::before, .hero .eyebrow::after { background: var(--lemon); }
 .hero__copy .lede { color: var(--on-sea-hi); max-width: 46ch; text-align: center; }
 
 /* meta rail along the bottom of the stage */
@@ -565,7 +563,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   font-size: 0.63rem; letter-spacing: 0.24em; text-transform: uppercase;
   color: var(--on-sea-hi);
 }
-.hero__meta b { font-weight: 400; color: var(--sun-l); }
+.hero__meta b { font-weight: 400; color: var(--lemon); }
 
 .hero__dots { display: flex; gap: 0.5rem; }
 .hero__dots span {
@@ -574,7 +572,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 }
 .hero__dots span::after {
   content: ""; position: absolute; inset: 0;
-  background: var(--sun-l);
+  background: var(--lemon);
   transform: scaleX(0); transform-origin: left;
   transition: transform 0.6s var(--ease);
 }
@@ -616,7 +614,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   border-radius: var(--arch);
   overflow: hidden;
   isolation: isolate;
-  background: var(--sky);
+  background: var(--stone);
 }
 .arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 56%; }
 .arch::after {
@@ -641,7 +639,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 }
 .scrollcue i::after {
   content: ""; position: absolute; inset: 0;
-  background: var(--sun);
+  background: var(--gold);
   transform: translateX(-100%);
   animation: cue 2.4s var(--ease) infinite;
 }
@@ -671,8 +669,8 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
    native snap-scroll carousel on touch, where pinning feels wrong. */
 
 .strip { background: var(--sea); color: var(--on-sea); overflow: hidden; }
-.strip .eyebrow { color: var(--sun-l); }
-.strip .eyebrow::before, .strip .eyebrow::after { background: var(--sun-l); }
+.strip .eyebrow { color: var(--lemon); }
+.strip .eyebrow::before, .strip .eyebrow::after { background: var(--lemon); }
 .strip .lede { color: var(--on-sea-hi); }
 
 .strip__head {
@@ -732,7 +730,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .frame span {
   display: block;
   font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--sun-l); margin-top: 0.3rem;
+  color: var(--lemon); margin-top: 0.3rem;
 }
 
 /* tall frames every other card, so the row has a rhythm */
@@ -765,7 +763,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 }
 
 .quote {
-  border-left: 1px solid var(--sun);
+  border-left: 1px solid var(--gold);
   padding-left: clamp(1.1rem, 2.4vw, 1.8rem);
   margin-block: 0.4rem;
 }
@@ -829,7 +827,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   letter-spacing: -0.012em;
   transition: color 0.45s var(--ease), transform 0.55s var(--ease);
 }
-.cat__name em { font-style: italic; color: var(--sun-d); }
+.cat__name em { font-style: italic; color: var(--sea); }
 .cat__plus {
   width: 34px; height: 34px; flex: none;
   border: 1px solid var(--line); border-radius: 50%;
@@ -844,13 +842,13 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .cat__plus::before { width: 11px; height: 1px; }
 .cat__plus::after  { width: 1px; height: 11px; }
 
-.cat:hover .cat__name { color: var(--sun-d); transform: translateX(8px); }
-.cat:hover .cat__plus { border-color: var(--sun); }
+.cat:hover .cat__name { color: var(--sea); transform: translateX(8px); }
+.cat:hover .cat__plus { border-color: var(--gold); }
 
-.cat[aria-expanded="true"] .cat__name { color: var(--sun-d); }
-.cat[aria-expanded="true"] .cat__plus { background: var(--sun); border-color: var(--sun); transform: rotate(90deg); }
+.cat[aria-expanded="true"] .cat__name { color: var(--sea); }
+.cat[aria-expanded="true"] .cat__plus { background: var(--gold); border-color: var(--gold); transform: rotate(90deg); }
 .cat[aria-expanded="true"] .cat__plus::before,
-.cat[aria-expanded="true"] .cat__plus::after { background: var(--shell); }
+.cat[aria-expanded="true"] .cat__plus::after { background: var(--ink); }
 .cat[aria-expanded="true"] .cat__plus::after { transform: scaleY(0); }
 
 .cat__panel {
@@ -891,7 +889,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   border-radius: var(--arch);
   position: relative;
   isolation: isolate;
-  background: var(--sky);
+  background: var(--stone);
 }
 .plate__media img {
   width: 100%; height: 100%; object-fit: cover;
@@ -939,11 +937,11 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
     linear-gradient(to top, rgb(var(--scrim) / 0.70), rgb(var(--scrim) / 0.22));
 }
 .band .lede, .band .muted { color: var(--on-sea-hi); }
-.band .eyebrow { color: var(--sun-l); }
-.band .eyebrow::before, .band .eyebrow::after { background: var(--sun-l); }
-.band .greek { color: var(--sun-l); }
-.band .display em { color: var(--sun-l); }
-.strip .display em { color: var(--sun-l); }
+.band .eyebrow { color: var(--lemon); }
+.band .eyebrow::before, .band .eyebrow::after { background: var(--lemon); }
+.band .greek { color: var(--lemon); }
+.band .display em { color: var(--lemon); }
+.strip .display em { color: var(--lemon); }
 .band .rule { background: var(--line-sea); }
 
 /* keyline frame inside the dark band */
@@ -971,7 +969,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 }
 .checks li::before {
   content: ""; flex: none; margin-top: 0.62em;
-  width: 5px; height: 5px; background: var(--sun-l);
+  width: 5px; height: 5px; background: var(--lemon);
   transform: rotate(45deg);
 }
 
@@ -1100,7 +1098,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .dish__tag {
   display: inline-block; margin-left: 0.5rem;
   font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--sea); border: 1px solid var(--sun); padding: 0.12rem 0.4rem;
+  color: var(--sea); border: 1px solid var(--gold); padding: 0.12rem 0.4rem;
   vertical-align: 0.22em;
 }
 
@@ -1120,14 +1118,14 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
               box-shadow 0.6s var(--ease);
 }
 .set:hover {
-  border-color: var(--sun);
+  border-color: var(--gold);
   transform: translateY(-4px);
   box-shadow: 0 30px 60px -46px rgb(var(--ink-rgb) / 0.5);
 }
 .set--feature { background: var(--sea); color: var(--on-sea); border-color: transparent; }
-.set--feature .set__price { color: var(--sun-l); }
+.set--feature .set__price { color: var(--lemon); }
 .set--feature .set__min, .set--feature .set__courses li { color: var(--on-sea-hi); }
-.set--feature .set__courses li::before { background: var(--sun-l); }
+.set--feature .set__courses li::before { background: var(--lemon); }
 .set--feature h3 { color: var(--on-sea); }
 .set--feature .rule { background: var(--line-sea); }
 
@@ -1135,7 +1133,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .set__price {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 3.4vw, 2.8rem); font-weight: 400;
-  line-height: 1; color: var(--sun-d);
+  line-height: 1; color: var(--sea);
 }
 .set__price sup { font-size: 0.42em; vertical-align: 0.9em; letter-spacing: 0.1em; }
 .set__price .per { font-size: 0.36em; letter-spacing: 0.14em; }
@@ -1151,7 +1149,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 }
 .set__courses li::before {
   content: ""; flex: none; margin-top: 0.6em;
-  width: 4px; height: 4px; background: var(--sun); transform: rotate(45deg);
+  width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg);
 }
 .set__courses strong {
   display: block; font-weight: 500; color: inherit;
@@ -1170,7 +1168,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   margin-bottom: clamp(0.7rem, 1.6vw, 1.2rem);
   position: relative;
   overflow: hidden;
-  background: var(--sky);
+  background: var(--stone);
   cursor: zoom-in;
 }
 .grid-gal img {
@@ -1248,7 +1246,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 .field select { cursor: pointer; }
 .field textarea { resize: vertical; min-height: 5.5rem; }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-bottom-color: var(--sun);
+  outline: none; border-bottom-color: var(--sea);
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--ink-25); }
 
@@ -1271,8 +1269,8 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
 
 /* success state */
 .form__ok {
-  border: 1px solid var(--sun);
-  background: rgb(var(--sun-rgb) / 0.07);
+  border: 1px solid var(--gold);
+  background: rgb(var(--gold-rgb) / 0.07);
   padding: 1rem 1.2rem;
   font-size: 0.88rem;
   display: none;
@@ -1298,7 +1296,7 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   flex: none; width: 12px; height: 12px; position: relative;
 }
 .faq__q i::before, .faq__q i::after {
-  content: ""; position: absolute; background: var(--sun);
+  content: ""; position: absolute; background: var(--gold);
   transition: transform 0.45s var(--ease);
 }
 .faq__q i::before { top: 50%; left: 0; width: 12px; height: 1px; margin-top: -0.5px; }
@@ -1334,19 +1332,19 @@ h3.display { font-size: var(--d3); font-weight: 400; line-height: 1.06; }
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .foot .mark__name { color: var(--on-sea); }
-.foot .mark__sub { color: var(--sun-l); }
+.foot .mark__sub { color: var(--lemon); }
 .foot__blurb { color: var(--on-sea-hi); font-size: 0.9rem; max-width: 34ch; margin-top: 1.1rem; }
 
 .foot h4 {
   font-size: 0.64rem; letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--sun-l); font-weight: 500; margin-bottom: 1.1rem;
+  color: var(--lemon); font-weight: 500; margin-bottom: 1.1rem;
 }
 .foot ul { display: grid; gap: 0.6rem; }
 .foot li, .foot address {
   font-size: 0.88rem; color: var(--on-sea-hi); font-style: normal; line-height: 1.6;
 }
 .foot a { transition: color 0.35s var(--ease); }
-.foot a:hover { color: var(--sun-l); }
+.foot a:hover { color: var(--lemon); }
 
 .foot__bot {
   border-top: 1px solid var(--line-sea);
