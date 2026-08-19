@@ -54,17 +54,26 @@ identity.
 
 | Token | Hex | Role |
 |---|---|---|
-| Shell | `#FAF7F2` | Page canvas — warm Cycladic white |
-| Ink | `#101F33` | Headings and body — deep Aegean navy |
-| Deep | `#0B1826` | Dark bands, footer, fold-out nav |
-| Brass | `#B08A54` | The single accent — prices, rules, eyebrows |
-| Brass light | `#D4B584` | Accent on dark |
-| Aegean | `#1B4E6B` | Secondary blue |
-| Sand | `#EFE7DA` | Tinted band |
-| Olive | `#6B7359` | Tertiary |
+| Shell | `#FBFDFE` | Page canvas — cool whitewash |
+| Paper | `#FFFFFF` | Cards |
+| Sky | `#EAF4FB` | Pale blue tinted band |
+| Sea | `#1C6690` | Aegean blue — full-bleed bands, footer, fold-out nav |
+| Sea 2 | `#2A82B3` | Aegean blue, one step up |
+| Ink | `#123A52` | Headings and body — deep sea blue |
+| Sun | `#F2B417` | Yellow — fills, rules, the primary button |
+| Sun light | `#FFDF7A` | Yellow on the blue grounds |
+| Sun deep | `#A87700` | Gold — large display text only |
 
-The deliberate move away from the client's bright postcard blue toward **aged
-brass on deep navy** is what makes this read as luxury instead of taverna.
+**How the three colours divide the work.** Yellow is the accent, but nothing
+that is both yellow and legible exists on white — so the sun does *fills*
+(the primary button), *rules*, dots and headline highlights, and reads as text
+only on the blue grounds where it has contrast. The sea blue takes all the
+small-label work on light: eyebrows, prices, section marks, index numerals.
+That split is why the palette holds up rather than turning into mush.
+
+Every text colour on every page passes WCAG AA — verified, not assumed, by
+`node contrast.mjs`. Change a palette value and re-run it; several of these
+hexes are the specific value that cleared the threshold.
 
 **Type.** Both free, both from Google Fonts.
 
