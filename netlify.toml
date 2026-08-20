@@ -1,0 +1,22 @@
+# Netlify build settings. The site is a static Vite multi-page build —
+# no SPA fallback, because every route is a real .html file.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Vite fingerprints everything in /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images are not fingerprinted — cache them a week, not a year, so a
+# re-run of the image pipeline is picked up without a hard refresh.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
